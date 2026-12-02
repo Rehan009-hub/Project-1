@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swagat Restaurant | Official Website</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <h1>🍽️ Swagat Restaurant</h1>
+        <h2>Customer Login</h2>
+        <p>Welcome! Please login to continue.</p>
+
+        <form id="loginForm">
+            <input type="text" id="username"
+                   placeholder="Enter Your Name" required>
+
+            <input type="password" id="password"
+                   placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+        <p id="loginError"></p>
+        <small>Demo: Any username and password (minimum 4 characters)</small>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" class="hidden">
+
+<header>
+    <h1>🍽️ Swagat Restaurant</h1>
+    <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('menu')">Menu</button>
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('cart')">
+        My Cart (<span id="cartCount">0</span>)
+    </button>
+    <button onclick="logout()">Logout</button>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero page-section">
+    <div class="hero-content">
+        <h2>Welcome to Swagat Restaurant</h2>
+        <h3>Delicious Food, Beautiful Moments!</h3>
+        <p>Fresh Food | Best Quality | Best Service</p>
+        <a href="#menu" class="main-btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features page-section" id="features">
+    <div>🍕<h3>Fresh Food</h3><p>Fresh ingredients</p></div>
+    <div>👨‍🍳<h3>Expert Chefs</h3><p>Best cooking</p></div>
+    <div>🚚<h3>Fast Service</h3><p>Quick delivery</p></div>
+    <div>⭐<h3>Best Quality</h3><p>Customer satisfaction</p></div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section page-section hidden">
+    <h2>Our Delicious Menu</h2>
+    <p class="subtitle">Choose your favourite food</p>
+
+    <input type="search" id="searchFood"
+           placeholder="Search your food..." oninput="searchFood()">
+
+    <div class="filters">
+        <button onclick="filterFood('All')">All</button>
+        <button onclick="filterFood('Starter')">Starter</button>
+        <button onclick="filterFood('Main Course')">Main Course</button>
+        <button onclick="filterFood('Fast Food')">Fast Food</button>
+        <button onclick="filterFood('Drinks')">Drinks</button>
+        <button onclick="filterFood('Roti & Naan')">Roti & Naan</button>
+        <button onclick="filterFood('Dessert')">Dessert</button>
+        <button onclick="filterFood('Dal-Rice')">Dal-Rice</button>
+    </div>
+
+    <div class="food-grid" id="foodList"></div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="section cart-section page-section hidden">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="cartTotal">Total: ₹0</h3>
+  <div class="step-actions">
+    <button class="secondary-btn" onclick="showPage('menu')">
+        Back to Menu
+    </button>
+
+    <button class="main-btn" onclick="goToBooking()">
+        Continue to Booking →
+    </button>
+</div>  
+</section>
+
+<!-- TABLE BOOKING -->
+<section id="booking" class="section booking-section page-section hidden">
+    <h2>Book Your Table</h2>
+    <form id="bookingForm">
+        <input type="text" id="bookName"
+               placeholder="Your Name" required>
+        <input type="tel" id="phone"
+               placeholder="Mobile Number" pattern="[0-9]{10}" required>
+        <input type="date" id="bookDate" required>
+        <input type="time" id="bookTime" required>
+
+        <select id="guests" required>
+            <option value="">Select Guests</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>8</option>
+            <option>10</option>
+        </select>
+
+        <button type="submit" class="main-btn">
+            Confirm Booking
+        </button>
+    </form>
+    <p id="bookingMessage"></p>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment" class="section payment-section page-section hidden">
+    <h2>💳 Payment Page</h2>
+    <div class="payment-box">
+    <h3>Order Summary</h3>
+
+    <div id="paymentItems"></div>
+
+    <p id="paymentTotal">Total Amount: ₹0</p>
+
+    <select id="paymentMethod">
+        <option value="">Select Payment Method</option>
+        <option value="UPI">UPI (Demo)</option>
+        <option value="Card">Debit / Credit Card (Demo)</option>
+        <option value="COD">Cash on Delivery</option>
+    </select>
+
+    <div class="step-actions">
+        <button class="secondary-btn" onclick="showPage('booking')">
+            Back to Booking
+        </button>
+
+        <button class="main-btn" onclick="payNow()">
+            Pay / Confirm Order
+        </button>
+    </div>
+
+    <p id="paymentMessage"></p>
+    <small>Demo payment only. No real payment is collected.</small>
+</div>
+
+        <button type="submit" class="main-btn">
+    Save Booking & Continue to Payment →
+</button>
+        <p id="paymentMessage"></p>
+    </div>
+</section>
+
+<!-- RECEIPT -->
+<section id="receipt" class="section receipt-section page-section hidden">
+    <h2>🧾 Order Receipt</h2>
+    <div id="receiptContent"></div>
+    <button onclick="window.print()" class="main-btn">
+        Print Receipt
+    </button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about-section page-section hidden">
+    <h2>About Swagat Restaurant</h2>
+    <p>
+        Swagat Restaurant is a place where taste meets quality.
+        We provide delicious food, fresh ingredients and excellent
+        hospitality. Our mission is to make every customer happy.
+    </p>
+
+    <div class="contact">
+        <h3>Contact Us</h3>
+        <p>📍 Bhavnagar, Gujarat, India</p>
+        <p>📞 +91 8401919595</p>
+        <p>✉️ swagatrestaurant@gmail.com</p>
+    </div>
+</section>
+
+<footer>
+    <h3>🍽️ Swagat Restaurant</h3>
+    <p>Good Food | Good Mood</p>
+    <p>© 2026 Swagat Restaurant. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
